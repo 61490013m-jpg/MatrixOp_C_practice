@@ -1,15 +1,25 @@
-#include<stdio.h>
-#include"matrixOp.h"
+#include <stdio.h>
+#include "matrixOp.h"
 
-void MatrixTranspose(float* matrixA, float* matrixB){
-    for(int i=0; i<3; i++){
-        for(int j=0; j<3; j++){
-            matrixB[j*3+i] = matrixA[i*3+j];
+void MatrixTranspose(float* matrixA, float* matrixB) {
+    int i, j;
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            matrixB[j * 3 + i] = matrixA[i * 3 + j];
         }
     }
 }
-void MatrixAddition(float* matrixA, float* matrixB, float* result){
-    for(int i = 0; i < 9; i++){
+
+void MatrixAddition(float* matrixA, float* matrixB, float* result) {
+    int i;
+    for (i = 0; i < 9; i++) {
         result[i] = matrixA[i] + matrixB[i];
+    }
+}
+
+void MatrixElementWiseMutiplication(float* matrixA, float* matrixB, float* result) {
+    int i;
+    for (i = 0; i < 9; i++) {
+        result[i] = matrixA[i] * matrixB[i];
     }
 }
